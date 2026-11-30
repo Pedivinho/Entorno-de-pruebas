@@ -1,0 +1,838 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fontspec}
+
+\geometry{
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm
+}
+
+\pagenumbering{gobble}
+
+\begin{document}
+
+% PORTADA ESTANDAR
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\LARGE \bfseries PARCIAL DE RELATIVIDAD GENERAL \par}
+\vspace{3cm}
+
+{\Large \bfseries \textsc{Universidad Nacional de Ingeniería}\par}
+\vspace{1.5cm}
+
+{\large \textsc{Facultad de Ciencias Físicas}\par}
+\vspace{2cm}
+
+{\large \textbf{Alumno:}\par}
+{\large Samuel Merchán \par}
+\vspace{1cm}
+
+{\large \textbf{Profesor:}\par}
+{\large \par}
+\vspace{1cm}
+
+{\large \textbf{Fecha:}\par}
+{\large \par}
+
+\vfill
+
+\end{titlepage}
+
+\newpage
+\pagenumbering{arabic}
+
+% CONTENIDO DEL PARCIAL
+
+\begingroup
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+iis
+
+Nota -
+
+Materia
+
+Fecha
+
+Curso
+
+ae eR ed
+
+7
+
+a —
+
+as
+
+laa ue
+
+rel
+
+ST
+
+)
+
+/¢
+
+S
+
+Profesor
+
+iz
+
+(Nombre
+
+ger tte
+
+eS 1S Sa Be, SE x SMM Ree ase sk
+
+Lj RS Cees Be vee ied 2 ls FS sis Sn es ad
+
+BE PN ee ec BERSE2RSE> Dea
+
+1 ate Seer i: eee ise ee Sitios
+
+~) ae a ae: tet | ee | | PR Bice Roe!
+
+Bl Zefa Ss Aes wa ow | yt lek eg
+
+pe. a ee Fs Ba A Nees a ome TT oT deel
+
+Bees Re. eee Pert | te be ae tel
+
+mee "ES ie Sas | | pn ae
+
+Ee BE Sols. SP A | fe aA
+
+bodecf ged fp teat dP foe ee a hae a a ea [tog a. 2a
+
+| ot | eee | | ee bal fete te BieBmx RE 2 se
+
+1 i pol os ; os { | Seb De vant LS
+
+et ey oT ee te Ot MG ee ae. 1a. SES
+
+BARES 2h tet. See ewti kh DEB RE Se te [kt
+
+BRE 420NeaR. AAR oes ee SRE ah RAs
+
+SER AaREE SLES ee aes SERRE 7S s - BE Bc RES
+
+Pat | ee TE ty pa Ee eet eS
+
+SES Seda ee ee ee
+
+| = sa RBS re | toe a Se SE iste li | aes oe |_H| % es
+
+REA SE a— See See eRe ee ees
+
+Sneak ves eRe: fa oe oor Se ee
+
+Bee? 2S Se Set Oss. eT es SE aH
+
+Peer sa ee ee ee er
+
+pt et Be a | et LU SS Teel gL. |
+
+T \ T a | 1 | , '(ee |
+
+ESE 2a Ree ie ee S) Lt |
+
+ed te a et ld ee be nih Be Se
+
+BERS UARREF RE RS ee ae se i "|
+
+BEE SF" SBR ae de ARs "« VeRes i 2 aR
+
+See 65 .5h: cee eee IRM we" SELES fcc
+
+eRe 2 eee ewe eee sy. 6 ke
+
+SRA AR. 2 eee, a Als TST Pole la is
+
+1 | et lime Ni To TS oer a ee 2 a
+
+ett ot ee oe EO eT tot Le yi leGedb |i ft igt Teerel [Gt GO
+
+Gt ee ea tol teh ee MET Tg ee ie oe Mee
+
+1 as Ze Bs ah pee 1 ja i se oT DE Vt Tete ft
+
+ce | To Fs SP | Sg i, PY ie vou = 1) Ee ae es ee"
+
+® ae ee fe Ce
+
+Powered by (CamScanner'
+
+---
+
+a EP MR BSS WE a" ae es a B.S wa a ee
+
+ee aaa: SRS ad RES PEPCrirer ere &
+
+a me Ss 5 ae ee a | = ge = eae ae | (Res el Pe eS
+
+et ee Te | RESES lo
+
+Pee fob tad Pek | ie de + | ES Be me oe ee
+
+tte Lh ee isk ef 1c =e |_| Ba [ely Lf
+
+eX: See | | et aie ee ee ae
+
+So Geese aes | 2a i | ERR ARES
+
+Poet | ttt ee a Lee wy | | Pe Ph es ep a ae
+
+ee SS a SE |
+
+ttre itt eit & | ERE Sake
+
+ii igie TT Tie [a] pel | bmp] Beh ate— Ree ew
+
+BRC eAN= "mes! ae ee Be Lt tet tT Teer
+
+Ty). Sa +e : as 35 ee 14 Bat-ae wes
+
+Bese = |e |e Rees | [ ai oy) |
+
+Rae 25-73 | ce NI Py pt. a | | [i
+
+' Pd ae et = SSSR ae wd ek
+
+fe | ; nic aS ESR: SR | fl |e VY Tee
+
+| Tol} pt | _(I—~ 2 (ARES RSeeeae EASE ARR
+
+ox Se Regt tot od Pe et | RaB. Bre
+
+ee | Hit tok Ae tek ee | So Tal |
+
+Por Tae ios vik P| | pet tet Ft LT PL ee | 2a
+
+it Wi | SASg ) foe be tT Tt tet kates
+
+Bee oa | ee | ae te Re
+
+er ae q =) be 2 ee eS | NG ry Ls
+
+BeBe x S~ he ee ees | bole ft | >
+
+rw lS | : omy | elt tea | TT] Tel ee D2 or ig ae a
+
+| oe N el Hem Tt DS | ialerel isl [PT ET A ti det Baca
+
+a | =i 1 ee ee le a ea et eT pee
+
+=| | Sy oe Teel LOST eras eee i Tt tT Re PT i ee over eee
+
+2 ™ yep oO - a
+
+Ys! | al re abe tL eee ce | <2e 2 BE ee ee $j | | ft Tlee I |
+
+Nn r (>t St SE= 2 ees Ps ee Se Oe Oi eS
+
+let SU aa seca PO AO BS i «eS
+
+- i | <r a al ee ee ee
+
+oN Pot TPS st iste Le te ES Ss ST etl bt et ee MR oe
+
+A vl oT los bw ll te iy is) i rt P's T_S>! Ww) Sj MP te ae ee
+
+Powered by (CamScanner'
+
+---
+
+(Hombre Fechg.. 4 ia es a '
+
+( Profesor ; Materia ey
+
+[ tnsttucien Curso Nota
+
+' Bs
+
+|
+
+—
+
+Gl
+
+|
+
+|
+
+|
+
+an re ia | a i
+
+Sl at ANT RK ; TY TI | ,
+
+y2
+
+Ls
+
+A.
+
+>
+
+La | AN
+
+ww |
+
+Lab
+
+oer
+
+||
+
+j is |
+
+Vv
+
+i
+
+Bae 8
+
+ly!
+
+Ww
+
+EP !
+
+}
+
+i
+
+bo
+
+}
+
+Kt
+
+eet
+
+; +
+
+hi
+
+Ww
+
+N
+
+|
+
+OO ge RE ot
+
+yy |
+
+re
+
+hk
+
+&
+
+by |
+
+ww
+
+'a) > |
+
+N |
+
+rr ie |
+
+| |
+
+w |
+
+tas |
+
+|
+
+PS
+
+~~
+
+~
+
+LY |
+
++ ) Ww |
+
+a
+
+Ry
+
+2
+
+ig
+
+D
+
+°
+
+oo
+
+D
+
+|
+
+Fey
+
+=)
+
+ia
+
+ey ey
+
+Ww)
+
+| ©! Lt ea jd
+
+a, ,
+
+|
+
+a
+
+z
+
+di
+
+mt
+
+a
+
+0 ey
+
+—
+
+yeh Sek? aa et Castor | eB a
+
+ree eee eee ee) EC eee hy ee a AE es Ga Bad a 2a
+
+({&y
+
+>
+
+=
+
+lt
+
+"ag
+
+MARL lw!
+
+Lt
+
+a
+
+ol
+
+|
+
+|
+
+|
+
+|f
+
+|
+
+|
+
+}
+
+|
+
+|
+
+|
+
+yn
+
+ss
+
+Le |
+
+<i
+
+S
+
+(@)
+
+all
+
+xD
+
+4
+
+{
+
+ma
+
+wv
+
+oP ine (8
+
+ee | ae '
+
+(9,
+
+Ql
+
+co
+
+nF"
+
+=<
+
+|
+
+r &
+
+— >
+
+ia
+
+rT
+
+!
+
+{
+
+|
+
+|
+
+Bao <> e
+
+——tad +
+
+iS |
+
+oe ee te
+
+_ IW
+
+{ '
+
+5. Bie as: Son ae 1A —| +H Al— | — + — ot ay ae = 8S ao Gi F<
+
+4 i} aa) + 02 64 Ht hice ol 33 |= me a, med $0 fy ie
+
+-y-4-te anita = See Hi
+
+B PEER PH ae SA a NE
+
+Saez 2 ad 1 eRe, 3 Oe A
+
+Olt iy dt the | ih pol | fb tee [eb | | lane AY [P|
+
+Rogaa = Ba. 43+ 108 BEF Ht patl ia i] 4] 32 e
+
+ye ADS tke (Re Sem ame. US OR Re ae eee Sa die MES HR Seek ASS Bie SE ee Sat A BES a oar Fe:
+
+i as me ; cm ei So Sat ON ies coe ale gee: Sas AS ae ee 2 A Se i CHS Gis ea ee Ss oe es Be eg
+
+Powered by (CamScanner'
+
+---
+
+REPU? : ~ ' AED Pat = esas ys = - vs : sania
+
+Sagar: é 2 ; ets . ps rakes pit : sn . - si mo ah ee —: - pat
+
+Rk Sis eee Ve eme t Be a ee ee eee :
+
+i ai ! ; Sani: Mak PRR Seah ees. abc ~} +H 2 § i i — ' ~ [ r }
+
+rigeeeet fo Lt) eg te y Bi: FAR Pee ae eee eee
+
+CBR *Eakze- ow I<] t f<] Rare BARR See Ae 2c aaa ee
+
+Pa le ES lea _| = Eee Ol ee eee her ag
+
+A BS a EP, RCE. eRe eee ee ees ee
+
+* fe ed] pal en ot dee ead ee | | oe | ey ES aes)" aS eee Es Sees ee
+
+eee KEUBMECEZE <SERGR ae CERI eee she ce Ss aL eee ee
+
+5 Ge 2 ee gSe = ex 264.28 SRC BE: 2 SRS BSaSe A Bees
+
+ae BeSe. hk BER mB i a ZC KE. SRE ?S ak Sewer Sess
+
+psa ice ee pa ae a cae a | 1 2 iid is es Sy ee Ss le ee
+
+ar* ED had Saeece2 ge US Ee ae Pe | teens ease oe:
+
+hi 5 iit it wi {tis | Bey a a | cht lel fea | Lot tlt | ot hed bd ee
+
+a Wiss es tT ee eT el eg eg ee
+
+fa ey bP ee Pet ee LO ere et Ore EI
+
+ape Pilea a Te a 9 [fb TE Tiedt TT | | ee aeeE" She eeees
+
+et re sd el Re SERS Ce TREC ae Lt ast 3
+
+odes | ee eT ey » $c Tami |i irl Lia ALL { | | fg
+
+Bie C2 the a | Rae = a ed eK a
+
+2 eR Let 1 et ke ee ae, ae a ra XS
+
+ARES Ee ee SCC Ore EC ie
+
+Me ae I Peery at Ba ee
+
+ge? 2 ECE Ree eee eeu Ue
+
+ae ie ee oS ed eT he Lal i { T fwet tet | 1
+
+er aed ie 44 + o% amt | SE Py Th "
+
+Tae ee et PS ees Se tt
+
+a a ee "3 on eee ley} to it ae LT fo ee | |
+
+yee ee I ey | Oo La eS ory eo eye wo a
+
+eae vil tod Ted ty TI ay] ey] i Ete ioe Ty a WA) het be] Ss: ee
+
+pes i Cl SP" 0 CD 2 AW BB ae © ae | i
+
+{ ro} 'Eo: ee Cee a | | ae: ; oe aes '
+
+os MO ae E| | | Le LS | pt te pi al : | i ig | ae
+
+© ae ul a | | | | i Of et a ee: ee ' len | t es >
+
+Powered by (CamScanner'
+
+---
+
+=e Ct
+
+[ Nombre } 4 Fecha |. Ma mrs AAs ;
+
+he eer
+
+( Profesor Materia
+
+= en ee ee er
+
+[ Institucion curso Nota
+
+a
+
+\
+
+NAA
+
+I
+
+oi
+
+ao
+
+fd bd ere
+
+tt
+
+Pasi aneos Lyf HH HEE HH
+
+Gay |=|fa FiePae Ry || | JER EER
+
+' oh -—4 Res -2 "4 ars 27 v4 ce Wet! (HF we
+
+Le artieraliea ta ceyy acer tte De May fd
+
+aad Re > th , i, a. Paty Geena Getty Se AER oa (te
+
+a ee ee (ye - 7, j= Zp | " ee 4 ge Pa) Se Se
+
+oe sil [ 2 uri ps Fd bey 5 05 ae
+
+Ly = naa Ye x. i.
+
+iain ties a v — + de, i SS ile a = | ie ee
+
+Gis + Rs | ee PeT et Let
+
+VW
+
+—
+
+)
+
+Py
+
+|
+
+iz it om
+
+TEP FED EGP) wine
+
+= > au Da Bias 2 SAYS td Lehi
+
+NVA aK oe Ps on ie |
+
+a Ushall, oA | de | _lderivedy | Covabrandes || | | ttt |
+
+Vy Val "An ASSEUS EES am
+
+D
+
+a
+
+al
+
+|
+
+qf ast2 mba prongs fovarinal
+
+TabeE VAN CeRALERV EDM ands
+
+He Maa |14c retro ba lebven@ladleh {|e cece
+
+VITA Vy EVAR Oo Ta ETM a Tal tT ab Teaco
+
+Ph Wale eat sVaCET at Mal EEE eC
+
+"EE seer aa Liga ||. mala
+
+| - ee | bas r>AVip "|_|, | #y oA!) peas (oes SB ~|- 4
+
+Bz
+
+an
+
+oD
+
+ey
+
+4
+
+Ds
+
+La |
+
+Y
+
+: IR
+
+De
+
+<
+
+ai
+
+tt
+
+Dl FL
+
+ied
+
+Q]
+
+a)
+
+Powered by (CamScanner'
+
+---
+
+& aes es OO fae ee ee 'ae a ee gs ) oa samy
+
+Lt a er Tat both LU. yt aa es ae 1G oa i eM
+
+eo ee ae pe ae ee ed ear Si. = ae eee
+
+a 2 BP SE ES Fc Raaek
+
+mot me 6 Ok Re oe Lt = OD Ks oe, a es
+
+bey aca | ee bec Sat eee Lg = * a,
+
+| .Q» ae | iT, \ ? wa
+
+jt 4 Beuss2° 48.8" ~ = =
+
+| Se" We — Ly Fa}: SS 4 | tN
+
+| ME sok ee Ri: Sate a S-RH ee E= ret Lath |
+
+Cae To ee Ss SCPE
+
+| y — | | ! MI er q |S | =| 4 4} ma | a tl
+
+alisis TS eet a ce Rad
+
+wae Gin. ae eee Fe tak |
+
+fisgrTims |) @— Wy sgl a) a = | a ter et]
+
+ae A pa ee oS z
+
+Fe ee SS
+
+oe ae Gc Bh i ic, Ks act Pet LT st Loo wa Toul tH} | & =
+
+4 HS PS a SF ee 8 | hag
+
+~~ sonuaes | \ \Y gpa. i | "n N r
+
+} A — re | 1 \-@ | vy | | m ha: N x 12 |<
+
+tg re oa PS at Ty et Pet ee Kk SEse: rss A
+
+hm ] 5 <i io s | a ?\ 4 |
+
+reat Sr aPaeer ar the, aria SpnuaCecerene acres
+
+x = re Ms PO eo A tS et ol Se | 2] ial |
+
+Sean Re ee oe \~ ae Be. 2 SER Bs fy % | ey Fr Ly
+
+ee Ras vii [A Te feist | lee iS i me pee a
+
+awe: . 23 SPS oR eo Se Aa 4 Bibs
+
+ol LOS PS 3 Lat ONS TN ee eS ayia
+
+SSE = polly) ia! ps a\ea tel poe tt ak eRe: a ok | od
+
+ro} | Th eo IS lel ls a SN vy | rere | tek | ot
+
+eer a Pe ST EE AE BS, Pe in itt REY KR] TT indi ¢
+
+= — a i r| | eat Sow TM jo £5 2
+
+wee aM  e  e  e ig e
+
+ms Oe cS. > | + |a tc] wl pel mat yy ye ie oe !
+
+i Eni" 3 SVR | tet 11 bet de ta | |
+
+| ah, rT, SO OW NM ILM ind [OTT Ty ist ie | |
+
+Powered by (CamScanner'
+
+\end{lstlisting}
+\endgroup
+
+\end{document}
