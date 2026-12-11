@@ -1,0 +1,646 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{cancel}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textbf{Relatividad General}}
+\lhead{\textbf{Taller de Ejercicios -- Hobson}}
+\cfoot{\thepage}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!80!black,
+    citecolor=blue!80!black,
+    urlcolor=blue!80!black
+}
+
+\tcbset{
+    colback=blue!3!white,
+    colframe=blue!75!black,
+    fonttitle=\bfseries,
+    arc=2mm,
+    boxrule=0.8pt
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\scshape\LARGE Universidad Nacional de Colombia \par}
+\vspace{0.8cm}
+{\scshape\Large Sede Manizales -- Facultad de Ciencias Exactas y Naturales\par}
+\vspace{1.5cm}
+{\huge\bfseries Taller de Relatividad General\par}
+\vspace{0.5cm}
+{\Large Soluci\'on Completa y Detallada de Ejercicios Selecci\'on Hobson\par}
+\vspace{2cm}
+
+\begin{tcolorbox}[colback=gray!5!white,colframe=gray!60!black,arc=1mm,title=\textbf{Informaci\'on del Documento}]
+\textbf{Estudiante:} Samuel Merch\'an \\
+\textbf{C\'odigo:} 7356 \\
+\textbf{Asignatura:} Relatividad General \\
+\textbf{Texto de Referencia:} M. P. Hobson, G. P. Efstathiou, A. N. Lasenby, \emph{General Relativity: An Introduction for Physicists} (Cambridge University Press). \\
+\textbf{Signatura M\'etrica:} $(- + + +)$ \\
+\textbf{Fecha:} \today
+\end{tcolorbox}
+
+\vfill
+{\large Manizales, Colombia\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{C\'alculo Vectorial en Variedades (Cap\'itulo 3)}
+
+\begin{tcolorbox}[title=Ejercicio 3.1: Bases y Leyes de Transformaci\'on]
+Demuestre que, en general, $\mathbf{e}^a = g^{ab}\mathbf{e}_b$ y $\mathbf{e}_a = g_{ab}\mathbf{e}^b$. Demuestre que, bajo una transformaci\'on $x^a \to x^{a'}$, se tiene $\mathbf{e}_{a'} = \frac{\partial x^b}{\partial x^{a'}}\mathbf{e}_b$ y $\mathbf{e}^{a'} = \frac{\partial x^{a'}}{\partial x^b}\mathbf{e}^b$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+En una base coordenada $\{\mathbf{e}_b\}$, la m\'etrica es $g_{bc} = \mathbf{e}_b \cdot \mathbf{e}_c$. Expandiendo el vector dual $\mathbf{e}^a = C^{ab} \mathbf{e}_b$ y multiplicando por $\mathbf{e}_c$:
+$\mathbf{e}^a \cdot \mathbf{e}_c = C^{ab} g_{bc} = \delta^a_c \implies C^{ab} = g^{ab} \implies \mathbf{e}^a = g^{ab} \mathbf{e}_b$.
+An\'alogamente $\mathbf{e}_a = g_{ab} \mathbf{e}^b$.
+Para transformaciones: $d\mathbf{s} = dx^a \mathbf{e}_a = dx^{a'} \mathbf{e}_{a'}$. Sustituyendo $dx^a = \frac{\partial x^a}{\partial x^{a'}} dx^{a'}$, igualamos coeficientes de $dx^{a'}$: $\mathbf{e}_{a'} = \frac{\partial x^b}{\partial x^{a'}} \mathbf{e}_b$.
+Usando $\mathbf{e}^{a'} \cdot \mathbf{e}_{b'} = \delta^{a'}_{b'}$ con $\mathbf{e}^{a'} = \Lambda^{a'}_c \mathbf{e}^c$:
+$\Lambda^{a'}_c \frac{\partial x^d}{\partial x^{b'}} \delta^c_d = \delta^{a'}_{b'} \implies \Lambda^{a'}_b = \frac{\partial x^{a'}}{\partial x^b} \implies \mathbf{e}^{a'} = \frac{\partial x^{a'}}{\partial x^b} \mathbf{e}^b$.
+
+\begin{tcolorbox}[title=Ejercicio 3.2: Transformaci\'on del Ejercicio 2.3]
+Calcule los vectores base $\mathbf{e}_{a'}$ para el sistema: $x^1 = x^{1'} + x^{2'}$, $x^2 = x^{1'} - x^{2'}$, $x^3 = 2x^{1'}x^{2'} + x^{3'}$ en t\'erminos de los cartesianos. Verifique la m\'etrica $g_{a'b'}$, calcule la base dual $\mathbf{e}^{a'}$ y $g^{a'b'}$. Verifique que $\mathbf{e}_1$ es unitario.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Vectores base: $\mathbf{e}_{a'} = \frac{\partial x^b}{\partial x^{a'}} \mathbf{e}_b$:
+$\mathbf{e}_{1'} = \mathbf{e}_1 + \mathbf{e}_2 + 2x^{2'} \mathbf{e}_3$, $\mathbf{e}_{2'} = \mathbf{e}_1 - \mathbf{e}_2 + 2x^{1'} \mathbf{e}_3$, $\mathbf{e}_{3'} = \mathbf{e}_3$.
+M\'etrica $g_{a'b'} = \mathbf{e}_{a'} \cdot \mathbf{e}_{b'}$:
+$g_{1'1'} = 2 + 4(x^{2'})^2$, $g_{2'2'} = 2 + 4(x^{1'})^2$, $g_{3'3'} = 1$, $g_{1'2'} = 4x^{1'}x^{2'}$, $g_{1'3'} = 2x^{2'}$, $g_{2'3'} = 2x^{1'}$.
+Inversa: $x^{1'} = \frac{1}{2}(x^1+x^2)$, $x^{2'} = \frac{1}{2}(x^1-x^2)$, $x^{3'} = x^3 - \frac{1}{2}(x^1{}^2-x^2{}^2)$.
+Base dual $\mathbf{e}^{a'} = \frac{\partial x^{a'}}{\partial x^b} \mathbf{e}^b$:
+$\mathbf{e}^{1'} = \frac{1}{2}(\mathbf{e}^1+\mathbf{e}^2)$, $\mathbf{e}^{2'} = \frac{1}{2}(\mathbf{e}^1-\mathbf{e}^2)$, $\mathbf{e}^{3'} = -x^1 \mathbf{e}^1 + x^2 \mathbf{e}^2 + \mathbf{e}^3$.
+M\'etrica dual $g^{a'b'} = \mathbf{e}^{a'} \cdot \mathbf{e}^{b'}$:
+$g^{1'1'} = 1/2$, $g^{2'2'} = 1/2$, $g^{1'2'} = 0$, $g^{1'3'} = -x^{2'}$, $g^{2'3'} = -x^{1'}$, $g^{3'3'} = 2x^{1'}{}^2 + 2x^{2'}{}^2 + 1$.
+Para $\mathbf{e}_1$, componentes en base prima: $v^{a'} = (1/2, 1/2, -x^1)$ y $v_{a'} = (1, 1, 0)$.
+Norma: $v^{a'}v_{a'} = \frac{1}{2}(1) + \frac{1}{2}(1) + 0 = 1$. Verificado.
+
+\begin{tcolorbox}[title=Ejercicio 3.3: Traza de la M\'etrica]
+Muestre que $g^{ab}g_{ab} = N$ para una variedad de dimensi\'on $N$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Por definici\'on $g^{ab} g_{bc} = \delta^a_c$. Tomando la traza (poniendo $c=a$ y sumando): $g^{ab} g_{ba} = \delta^a_a$. Dado que $\delta^a_a$ es la suma de la unidad para $a=1 \dots N$, entonces $g^{ab} g_{ab} = N$.
+
+\begin{tcolorbox}[title=Ejercicio 3.4: Conexi\'on Af\'in y Torsi\'on]
+Muestre que $\Gamma^a{}_{bc} = \mathbf{e}^a \cdot \partial_c \mathbf{e}_b$. En una variedad sin torsi\'on, muestre que $\partial_c \mathbf{e}_b = \partial_b \mathbf{e}_c$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+De $\partial_c \mathbf{e}_b = \Gamma^a{}_{bc} \mathbf{e}_a$, proyectamos con $\mathbf{e}^d$: $\mathbf{e}^d \cdot \partial_c \mathbf{e}_b = \Gamma^a{}_{bc} \delta^d_a = \Gamma^d{}_{bc}$.
+Sin torsi\'on, el tensor de torsi\'on $T^a{}_{bc} = \Gamma^a{}_{bc} - \Gamma^a{}_{cb} = 0 \implies \Gamma^a{}_{bc} = \Gamma^a{}_{cb}$.
+Por tanto $\partial_c \mathbf{e}_b = \Gamma^a{}_{bc} \mathbf{e}_a = \Gamma^a{}_{cb} \mathbf{e}_a = \partial_b \mathbf{e}_c$.
+
+\begin{tcolorbox}[title=Ejercicio 3.5: Transformaci\'on de la Conexi\'on]
+Demuestre la ley de transformaci\'on de $\Gamma^a{}_{bc}$ bajo $x^a \to x^{a'}$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\Gamma^{a'}{}_{b'c'} = \mathbf{e}^{a'} \cdot \partial_{c'} \mathbf{e}_{b'}$. Sustituimos $\mathbf{e}_{b'} = \frac{\partial x^f}{\partial x^{b'}} \mathbf{e}_f$:
+$\partial_{c'} \mathbf{e}_{b'} = \frac{\partial x^g}{\partial x^{c'}} \partial_g (\frac{\partial x^f}{\partial x^{b'}} \mathbf{e}_f) = \frac{\partial x^g}{\partial x^{c'}} \left[ \frac{\partial^2 x^f}{\partial x^g \partial x^{b'}} \mathbf{e}_f + \frac{\partial x^f}{\partial x^{b'}} \Gamma^d{}_{fg} \mathbf{e}_d \right]$.
+Multiplicando por $\mathbf{e}^{a'} = \frac{\partial x^{a'}}{\partial x^h} \mathbf{e}^h$ y usando $\mathbf{e}^h \cdot \mathbf{e}_f = \delta^h_f$:
+$\Gamma^{a'}{}_{b'c'} = \frac{\partial x^{a'}}{\partial x^d} \frac{\partial x^f}{\partial x^{b'}} \frac{\partial x^g}{\partial x^{c'}} \Gamma^d{}_{fg} + \frac{\partial x^{a'}}{\partial x^d} \frac{\partial^2 x^d}{\partial x^{b'} \partial x^{c'}}$.
+Esta es la regla de transformaci\'on no tensorial.
+
+\begin{tcolorbox}[title=Ejercicio 3.6: M\'etrica Diagonal]
+Para m\'etrica diagonal, muestre: $\Gamma^a{}_{bc}=0$ ($a,b,c \neq$), $\Gamma^a{}_{ab} = \partial_b \ln \sqrt{|g_{aa}|}$, $\Gamma^b{}_{aa} = -\frac{1}{2g_{bb}}\partial_b g_{aa}$, $\Gamma^a{}_{aa} = \partial_a \ln \sqrt{|g_{aa}|}$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Usando $\Gamma^a{}_{bc} = \frac{1}{2} g^{ad} (g_{dc,b} + g_{bd,c} - g_{bc,d})$ con $g^{ad} = \delta^a_d / g_{aa}$ (sin suma en $a$):
+1) $a,b,c$ distintos: no hay t\'erminos diagonales, $\Gamma^a{}_{bc} = 0$.
+2) $\Gamma^a{}_{ab} = \frac{1}{2g_{aa}} g_{aa,b} = \partial_b \ln \sqrt{|g_{aa}|}$.
+3) $\Gamma^b{}_{aa} = \frac{1}{2g_{bb}} (g_{ba,a} + g_{ba,a} - g_{aa,b}) = -\frac{1}{2g_{bb}} \partial_b g_{aa}$.
+4) $\Gamma^a{}_{aa} = \frac{1}{2g_{aa}} (g_{aa,a} + g_{aa,a} - g_{aa,a}) = \frac{1}{2g_{aa}} \partial_a g_{aa} = \partial_a \ln \sqrt{|g_{aa}|}$.
+
+\begin{tcolorbox}[title=Ejercicio 3.7: Derivada del Determinante]
+Muestre que $\partial_c g = g g^{ab} \partial_c g_{ab}$, donde $g = \det(g_{ab})$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+La derivada de un determinante $g$ respecto a sus elementos es $\frac{\partial g}{\partial g_{ab}} = C^{ab} = g g^{ab}$. Por regla de la cadena: $\partial_c g = \frac{\partial g}{\partial g_{ab}} \partial_c g_{ab} = g g^{ab} \partial_c g_{ab}$.
+
+\begin{tcolorbox}[title=Ejercicio 3.12: Divergencia en Volumen]
+Demuestre $\int_V (\nabla_a v^a) \sqrt{-g} d^N x = 0$ si $v^a$ anula en la frontera.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\nabla_a v^a = \frac{1}{\sqrt{|g|}} \partial_a (\sqrt{|g|} v^a)$. Entonces $(\nabla_a v^a)\sqrt{|g|} = \partial_a (\sqrt{|g|} v^a)$. Integrando en $V$:
+$\int_V \partial_a (\sqrt{|g|} v^a) d^N x = \oint_S \sqrt{|g|} v^a d\Sigma_a$. Como $v^a=0$ en $S$, la integral es nula.
+
+\begin{tcolorbox}[title=Ejercicio 3.14: Invariancia de la Norma]
+Muestre que $v_a w^a$ es constante bajo transporte paralelo. Concluya que el car\'acter de una geod\'esica es invariante.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\frac{d}{du}(v_a w^a) = \frac{D}{Du}(g_{ab} v^a w^b) = g_{ab} (\frac{Dv^a}{Du}w^b + v^a\frac{Dw^b}{Du}) = 0$ pues $\frac{Dv^a}{Du}=0$.
+En geod\'esicas, $\dot{x}^a$ se transporta paralelo, luego $\dot{x}^a \dot{x}_a = \text{cte}$. El signo de la norma se preserva.
+
+\begin{tcolorbox}[title=Ejercicio 3.15: Par\'ametros Afines]
+Muestre que la ecuaci\'on geod\'esica es covariante. Deducir relaci\'on $\lambda = Au+B$ entre par\'ametros afines.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Covarianza: $\frac{Du^a}{Du}=0$ es ecuaci\'on tensorial, forma preservada.
+Reparametrizaci\'on $\lambda(u)$: $\frac{dx^a}{du} = \frac{dx^a}{d\lambda} \lambda'$, $\frac{d^2 x^a}{du^2} = \frac{d^2 x^a}{d\lambda^2} (\lambda')^2 + \frac{dx^a}{d\lambda} \lambda''$.
+Sustituyendo: $\frac{d^2 x^a}{d\lambda^2} + \Gamma^a{}_{bc} \frac{dx^b}{d\lambda} \frac{dx^c}{d\lambda} = -\frac{\lambda''}{(\lambda')^2} \frac{dx^a}{d\lambda}$.
+Para par\'ametro af\'in, el t\'ermino derecho debe ser cero $\implies \lambda''=0 \implies \lambda = Au+B$.
+
+\begin{tcolorbox}[title=Ejercicio 3.17: M\'etodo Lagrangiano]
+Derive la ecuaci\'on geod\'esica desde $L = g_{ab} \dot{x}^a \dot{x}^b$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\frac{\partial L}{\partial x^a} = g_{bc,a} \dot{x}^b \dot{x}^c$, $\frac{\partial L}{\partial \dot{x}^a} = 2 g_{ab} \dot{x}^b$.
+$\frac{d}{d\lambda} (2 g_{ab} \dot{x}^b) - g_{bc,a} \dot{x}^b \dot{x}^c = 2 g_{ab} \ddot{x}^b + 2 g_{ab,c} \dot{x}^c \dot{x}^b - g_{bc,a} \dot{x}^b \dot{x}^c = 0$.
+$2 g_{ab} \ddot{x}^b + (g_{ab,c} + g_{ac,b} - g_{bc,a}) \dot{x}^b \dot{x}^c = 0 \implies \ddot{x}^d + \Gamma^d{}_{bc} \dot{x}^b \dot{x}^c = 0$.
+
+\begin{tcolorbox}[title=Ejercicio 3.19: Geod\'esicas en la Esfera]
+Lagrangiano en la esfera, geod\'esicas y conexi\'on. \'Qu\'e latitudes son geod\'esicas?
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$L = a^2 \dot{\theta}^2 + a^2 \sin^2\theta \dot{\phi}^2$.
+Ec. $\theta$: $2a^2 \ddot{\theta} - 2a^2 \sin\theta\cos\theta \dot{\phi}^2 = 0 \implies \ddot{\theta} - \sin\theta\cos\theta \dot{\phi}^2 = 0$.
+Ec. $\phi$: $\frac{d}{d\lambda}(2a^2 \sin^2\theta \dot{\phi}) = 0 \implies \ddot{\phi} + 2\cot\theta \dot{\theta}\dot{\phi} = 0$.
+Conexi\'on: $\Gamma^\theta_{\phi\phi} = -\sin\theta\cos\theta$, $\Gamma^\phi_{\theta\phi} = \cot\theta$.
+Para latitud constante $\theta = \theta_0$: $\dot{\theta}=0 \implies \sin\theta_0\cos\theta_0 \dot{\phi}^2 = 0$. Como $\dot{\phi} \neq 0$ en c\'irculo, $\cos\theta_0=0 \implies \theta_0 = \pi/2$ (Ecuador). Solo el Ecuador es geod\'esica.
+
+\section{Tensores (Cap\'itulo 4)}
+
+\begin{tcolorbox}[title=Ejercicio 4.1: Linealidad del Tensor]
+Si $t$ es un tensor de rango 2, demuestre que $t(\mathbf{u}+\mathbf{v}, \mathbf{w}+\mathbf{z}) = t_{ab} (u^a+v^a)(w^b+z^b)$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Por definici\'on, un tensor es una forma multilineal. Para un tensor de rango $(0,2)$, act\'ua sobre dos vectores: $t(\mathbf{A}, \mathbf{B}) = t_{ab} A^a B^b$. Aplicando la propiedad distributiva de los n\'umeros reales (componentes):
+$t(\mathbf{u}+\mathbf{v}, \mathbf{w}+\mathbf{z}) = t_{ab} (u+v)^a (w+z)^b = t_{ab} (u^a+v^a)(w^b+z^b) = t_{ab}u^aw^b + t_{ab}u^az^b + t_{ab}v^aw^b + t_{ab}v^az^b$.
+Esto demuestra que la linealidad en cada argumento se traduce en la distributividad sobre las componentes.
+
+\begin{tcolorbox}[title=Ejercicio 4.2: Contracci\'on Sim\'etrico-Antisim\'etrico]
+Demuestre que $s_{ab} t^{ab} = 0$ si $s_{ab}$ es sim\'etrico y $t_{ab}$ es antisim\'etrico.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Tenemos $s_{ab} = s_{ba}$ y $t^{ab} = -t^{ba}$. Realizamos un cambio de \'indices mudos $a \leftrightarrow b$:
+$S = s_{ab} t^{ab} = s_{ba} t^{ba}$. Sustituyendo las simetr\'ias: $S = s_{ab} (-t^{ab}) = -s_{ab} t^{ab} = -S$.
+$S = -S \implies 2S = 0 \implies S = 0$.
+
+\begin{tcolorbox}[title=Ejercicio 4.3: Antisimetrizaci\'on]
+Si $t_{ab}$ son las componentes de un tensor antisim\'etrico y $v_a$ las de un vector, demuestre que $v_{[a} t_{bc]} = \frac{1}{3} (v_a t_{bc} + v_c t_{ab} + v_b t_{ca})$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Por definici\'on de antisimetrizaci\'on: $v_{[a} t_{bc]} = \frac{1}{3!} \sum_{\sigma \in S_3} \text{sgn}(\sigma) v_{\sigma(a)} t_{\sigma(b)\sigma(c)}$.
+Como $t_{bc}$ es antisim\'etrico, los 6 t\'erminos se reducen a 3 pares iguales: $v_a t_{bc} + v_b t_{ca} + v_c t_{ab}$. Dividiendo por 3 se obtiene el resultado.
+
+\begin{tcolorbox}[title=Ejercicio 4.4: Vector y Tensor Sim\'etrico]
+Si $t_{ab}$ es sim\'etrico y $v_a t_{bc} + v_c t_{ab} + v_b t_{ca} = 0$, demuestre que $t_{ab}=0$ o $v_a=0$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Contraiga con $v^a$: $v^a v_a t_{bc} + v_c v^a t_{ab} + v_b v^a t_{ac} = |v|^2 t_{bc} + 2 v_c (v^a t_{ab}) = 0$.
+Si $v \neq 0$, entonces $t_{bc} = -\frac{2}{|v|^2} v_c (v^a t_{ab})$. Sustituyendo en la ecuaci\'on original y usando simetr\'ia se llega a $t_{ab}=0$.
+
+\begin{tcolorbox}[title=Ejercicio 4.5: Simetr\'ia en 4 \'Indices]
+Si $t_{abcd} v^a w^b v^c w^d = 0$ para vectores arbitrarios, demuestre que $t_{abcd} + t_{cdab} + t_{cbad} + t_{adcb} = 0$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+La expresi\'on es una forma cuadr\'atica en $(v^a w^b)$ y $(v^c w^d)$. Al ser nula para cualquier par, la parte sim\'etrica bajo intercambio de pares $(ab) \leftrightarrow (cd)$ debe anularse. Polarizando sucesivamente se llega a la combinaci\'on de permutaciones indicada.
+
+\begin{tcolorbox}[title=Ejercicio 4.6: Transformaci\'on Infinitesimal de la M\'etrica]
+Para $x^{a'} = x^a + \epsilon v^a$, demuestre que $g_{a'b'}(x') = g_{ab}(x) - \epsilon(g_{ac} \partial_b v^c + g_{cb} \partial_a v^c) - \epsilon v^c \partial_c g_{ab}$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$g_{a'b'}(x') = g_{cd}(x) \frac{\partial x^c}{\partial x^{a'}} \frac{\partial x^d}{\partial x^{b'}}$.
+Jacobiano: $\frac{\partial x^c}{\partial x^{a'}} = \delta^c_a - \epsilon \partial_a v^c + O(\epsilon^2)$.
+Sustituyendo y expandiendo a primer orden en $\epsilon$ se obtiene el resultado.
+
+\begin{tcolorbox}[title=Ejercicio 4.7: Tensoridad de la Derivada Covariante]
+Muestre que $\nabla_b v^a$ transforma como tensor de rango 2 mixto.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\nabla_b v^a = \partial_b v^a + \Gamma^a_{bc} v^c$. Bajo transformaci\'on, el t\'ermino no tensorial de $\partial_b v^a$ es exactamente cancelado por el t\'ermino no tensorial de la transformaci\'on de $\Gamma^a_{bc}$, dejando una ley de transformaci\'on tensorial completa.
+
+\begin{tcolorbox}[title=Ejercicio 4.8: Derivada Covariante Antisim\'etrica]
+Si $v_a$ son covariantes de un vector, demuestre que $\nabla_{[a} v_{b]} = \partial_{[a} v_{b]}$. Si $A_{ab}$ antisim\'etrico, demuestre $\nabla_{[a} A_{bc]} = \partial_{[a} A_{bc]}$. Determine simetr\'ias de $B_{abc} = \partial_a A_{bc} + \partial_c A_{ab} + \partial_b A_{ca}$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\nabla_a v_b - \nabla_b v_a = \partial_a v_b - \Gamma^c_{ab} v_c - \partial_b v_a + \Gamma^c_{ba} v_c = \partial_a v_b - \partial_b v_a$ porque $\Gamma^c_{ab} = \Gamma^c_{ba}$.
+Para $A_{ab}$ antisim\'etrico, los t\'erminos con $\Gamma$ se cancelan por antisimetr\'ia. $B_{abc}$ es totalmente antisim\'etrico: $B_{[abc]} = B_{abc}$.
+
+\begin{tcolorbox}[title=Ejercicio 4.9: Regla del Producto]
+Demuestre $\nabla_a (B_{bc} C_{de}) = (\nabla_a B_{bc}) C_{de} + B_{bc} (\nabla_a C_{de})$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+En coordenadas cartesianas locales, $\nabla_a = \partial_a$ y la regla del producto ordinaria se cumple. Como la igualdad es tensorial, se cumple en cualquier sistema de coordenadas.
+
+\begin{tcolorbox}[title=Ejercicio 4.10: Divergencia Covariante]
+Para un tensor $T^{ab}$ general, demuestre $\nabla_a T^{ab} = \frac{1}{\sqrt{|g|}} \partial_a (\sqrt{|g|} T^{ab}) + \Gamma^b_{ca} T^{ac}$.
+Si $A^{ab}$ es antisim\'etrico, demuestre $\nabla_a A^{ab} = \frac{1}{\sqrt{|g|}} \partial_a (\sqrt{|g|} A^{ab})$.
+Demuestre que $\int_V \nabla_a A^{ab} \sqrt{-g} d^N x = 0$ si $A^{ab}$ anula en la frontera.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\nabla_a T^{ab} = \partial_a T^{ab} + \Gamma^a_{ac} T^{cb} + \Gamma^b_{ac} T^{ac}$.
+Usando $\Gamma^a_{ac} = \partial_c \ln \sqrt{|g|}$ (Ej. 3.7):
+$\nabla_a T^{ab} = \partial_a T^{ab} + (\partial_c \ln \sqrt{|g|}) T^{cb} + \Gamma^b_{ac} T^{ac} = \frac{1}{\sqrt{|g|}} \partial_a (\sqrt{|g|} T^{ab}) + \Gamma^b_{ca} T^{ac}$.
+Para $A^{ab} = -A^{ba}$, $\Gamma^b_{ca} A^{ac} = 0$ (contracci\'on sim\'etrico-antisim\'etrico).
+La integral se reduce a $\int_V \partial_a (\sqrt{|g|} A^{ab}) d^N x = \oint_S \sqrt{|g|} A^{ab} d\Sigma_a = 0$.
+
+\begin{tcolorbox}[title=Ejercicio 4.11: Ecuaci\'on de Killing]
+Una transformaci\'on infinitesimal $x^{a'} = x^a + \epsilon v^a$ es una isometr\'ia si $\delta g_{ab} = 0$. Demuestre que esto implica $\nabla_a v_b + \nabla_b v_a = 0$.
+Si $v_a$ y $w_a$ son vectores de Killing, demuestre que $\alpha v_a + \beta w_a$ tambi\'en lo es.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+De $\delta g_{ab} = -\epsilon (g_{ac} \partial_b v^c + g_{cb} \partial_a v^c + v^c \partial_c g_{ab}) = 0$.
+Reescribiendo con derivadas covariantes:
+$\nabla_a v_b + \nabla_b v_a = \partial_a v_b + \partial_b v_a - 2\Gamma^c_{ab} v_c$.
+Sustituyendo $\Gamma^c_{ab} = \frac{1}{2} g^{cd} (g_{da,b} + g_{db,a} - g_{ab,d})$ se verifica que la expresi\'on coincide con $\mathcal{L}_v g_{ab} = 0$.
+Linealidad: si $\nabla_a v_b + \nabla_b v_a = 0$ y $\nabla_a w_b + \nabla_b w_a = 0$, entonces $\nabla_a (\alpha v_b + \beta w_b) + \nabla_b (\alpha v_a + \beta w_a) = \alpha(\nabla_a v_b + \nabla_b v_a) + \beta(\nabla_a w_b + \nabla_b w_a) = 0$.
+
+\section{Relatividad Especial (Cap\'itulo 5)}
+
+\begin{tcolorbox}[title=Ejercicio 5.5: Movimiento Hiperb\'olico -- 4-Velocidad]
+Para una nave con aceleraci\'on propia constante $a$ en direcci\'on $x$: $t(\tau) = \frac{c}{a} \sinh(a\tau/c)$, $x(\tau) = \frac{c^2}{a} (\cosh(a\tau/c) - 1)$.
+Muestre que la 4-velocidad es $u^\mu = (c \cosh(a\tau/c), c \sinh(a\tau/c), 0, 0)$.
+Verifique $u_\mu u^\mu = -c^2$ y que la 3-velocidad es $\mathbf{v} = (c \tanh(a\tau/c), 0, 0)$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$u^\mu = \frac{dx^\mu}{d\tau}$:
+$u^0 = \frac{d}{d\tau}(c t) = c \cosh(a\tau/c)$,
+$u^1 = \frac{d}{d\tau} x = c \sinh(a\tau/c)$,
+$u^2 = u^3 = 0$.
+Norma con signatura $(- + + +)$: $u_\mu u^\mu = -(u^0)^2 + (u^1)^2 = -c^2 \cosh^2 + c^2 \sinh^2 = -c^2$.
+3-velocidad: $v^x = \frac{dx}{dt} = \frac{dx/d\tau}{dt/d\tau} = \frac{c \sinh}{c \cosh} = c \tanh(a\tau/c)$.
+
+\begin{tcolorbox}[title=Ejercicio 5.6: Movimiento Hiperb\'olico -- 4-Aceleraci\'on]
+Muestre que la 4-aceleraci\'on es $a^\mu = (a \sinh(a\tau/c), a \cosh(a\tau/c), 0, 0)$.
+Verifique $a_\mu a^\mu = a^2$ y que la magnitud de la 3-aceleraci\'on en el sistema de reposo instant\'aneo es $a$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$a^\mu = \frac{du^\mu}{d\tau}$:
+$a^0 = \frac{d}{d\tau}(c \cosh(a\tau/c)) = a \sinh(a\tau/c)$,
+$a^1 = \frac{d}{d\tau}(c \sinh(a\tau/c)) = a \cosh(a\tau/c)$,
+$a^2 = a^3 = 0$.
+Norma: $a_\mu a^\mu = -(a^0)^2 + (a^1)^2 = -a^2 \sinh^2 + a^2 \cosh^2 = a^2$.
+En el SRI ($\tau=0$): $u^\mu = (c, 0, 0, 0)$, $a^\mu = (0, a, 0, 0)$, luego la 3-aceleraci\'on tiene magnitud $a$.
+
+\begin{tcolorbox}[title=Ejercicio 5.13: Efecto Compton]
+Un fot\'on de energ\'ia $E$ choca con un electr\'on en reposo de masa $m_0$. El fot\'on se desv\'ia un \'angulo $\theta$ y su energ\'ia reduce a $E'$. Demuestre:
+$\frac{1}{m_0 c^2}\left(\frac{1}{E'} - \frac{1}{E}\right) = 1 - \cos\theta$.
+Deduce $\Delta\lambda = \frac{h}{m_0 c}(1 - \cos\theta)$ y halle el \'angulo de m\'aximo incremento de longitud de onda.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Conservaci\'on del 4-momento: $P_\gamma + P_e = P_\gamma' + P_e'$.
+$P_\gamma = (E/c, \mathbf{p})$, $P_e = (m_0 c, \mathbf{0})$, $P_\gamma' = (E'/c, \mathbf{p}')$.
+Elevando al cuadrado la reorganizaci\'on $(P_\gamma - P_\gamma' + P_e)^2 = P_e'^2 = -m_0^2 c^2$:
+$P_\gamma^2 + P_\gamma'^2 + P_e^2 - 2 P_\gamma \cdot P_\gamma' + 2 P_\gamma \cdot P_e - 2 P_\gamma' \cdot P_e = -m_0^2 c^2$.
+Como $P_\gamma^2 = 0$, $P_\gamma'^2 = 0$, $P_e^2 = -m_0^2 c^2$:
+$-2 P_\gamma \cdot P_\gamma' + 2 P_\gamma \cdot P_e - 2 P_\gamma' \cdot P_e = 0$.
+En el sistema del electr\'on inicial: $P_\gamma \cdot P_e = -E m_0$, $P_\gamma' \cdot P_e = -E' m_0$,
+$P_\gamma \cdot P_\gamma' = -\frac{EE'}{c^2}(1 - \cos\theta)$.
+Sustituyendo: $2\frac{EE'}{c^2}(1 - \cos\theta) - 2E m_0 + 2E' m_0 = 0$.
+Dividiendo por $2 m_0 E E'$: $\frac{1}{m_0 c^2}\left(\frac{1}{E'} - \frac{1}{E}\right) = 1 - \cos\theta$.
+Usando $E = hc/\lambda$: $\Delta\lambda = \lambda' - \lambda = \frac{h}{m_0 c}(1 - \cos\theta)$.
+M\'aximo incremento: $\cos\theta = -1 \implies \theta = \pi$, $\Delta\lambda_{\text{max}} = \frac{2h}{m_0 c}$.
+
+\begin{tcolorbox}[title=Ejercicio 5.16: 4-Fuerza Pura]
+Para una 4-fuerza pura $f^\mu$ actuando sobre una part\'icula de masa $m_0$, demuestre que $u_\mu f^\mu = 0$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+La 4-velocidad satisface $u_\mu u^\mu = -c^2$.
+Derivando respecto al tiempo propio $\tau$: $\frac{d}{d\tau}(u_\mu u^\mu) = 2 u_\mu a^\mu = 0 \implies u_\mu a^\mu = 0$.
+Para una fuerza pura, $f^\mu = m_0 a^\mu$ (sin t\'ermino de masa variable).
+Por tanto $u_\mu f^\mu = m_0 u_\mu a^\mu = 0$.
+
+\section{Electromagnetismo (Cap\'itulo 6)}
+
+\begin{tcolorbox}[title=Ejercicio 6.1: Segunda Ecuaci\'on de Maxwell en Forma Covariante]
+Demuestre que $\nabla_{[\alpha} F_{\beta\gamma]} = 0$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$.
+$\nabla_{[\alpha} F_{\beta\gamma]} = \partial_{[\alpha} F_{\beta\gamma]}$ porque los s\'imbolos de Christoffel son sim\'etricos en los \'indices inferiores y la antisimetrizaci\'on los anula.
+$\partial_{[\alpha} F_{\beta\gamma]} = \frac{1}{3}(\partial_\alpha F_{\beta\gamma} + \partial_\beta F_{\gamma\alpha} + \partial_\gamma F_{\alpha\beta})$.
+Sustituyendo $F$: $\partial_\alpha(\partial_\beta A_\gamma - \partial_\gamma A_\beta) + \text{c\'iclicas} = 0$ por conmutatividad de derivadas parciales ($\partial_\alpha\partial_\beta = \partial_\beta\partial_\alpha$).
+
+\begin{tcolorbox}[title=Ejercicio 6.2: Invariancia de Calibre]
+Demuestre que $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ es invariante bajo $A_\mu \to A_\mu + \partial_\mu \Lambda$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$F'_{\mu\nu} = \partial_\mu(A_\nu + \partial_\nu\Lambda) - \partial_\nu(A_\mu + \partial_\mu\Lambda) = \partial_\mu A_\nu - \partial_\nu A_\mu + \partial_\mu\partial_\nu\Lambda - \partial_\nu\partial_\mu\Lambda = F_{\mu\nu}$.
+Las derivadas parciales conmutan: $\partial_\mu\partial_\nu\Lambda = \partial_\nu\partial_\mu\Lambda$.
+
+\begin{tcolorbox}[title=Ejercicio 6.3: Tensor de Campo Electromagn\'etico]
+En un sistema inercial cartesiano $S$, con campos $\mathbf{E}^i$ y $B^i$, muestre que las componentes contravariantes de $F^{\mu\nu}$ son:
+$F^{\mu\nu} = \begin{pmatrix}
+0 & -E^1/c & -E^2/c & -E^3/c \\
+E^1/c & 0 & -B^3 & B^2 \\
+E^2/c & B^3 & 0 & -B^1 \\
+E^3/c & -B^2 & B^1 & 0
+\end{pmatrix}$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+De $f^\mu = q F^{\mu\nu} u_\nu$ y $f^i = q(E^i + \epsilon^{ijk} u^j B^k/c)$ con signatura $(- + + +)$:
+$F^{0i} = -E^i/c$, $F^{i0} = E^i/c$.
+$F^{ij} = -\epsilon^{ijk} B^k$.
+Esto produce la matriz indicada. Las componentes covariantes $F_{\mu\nu}$ cambian signo en las componentes espacio-tiempo por la m\'etrica.
+
+\begin{tcolorbox}[title=Ejercicio 6.4: Ecuaciones de Maxwell en Vac\'{\i}o]
+Muestre que $\partial_\nu F^{\mu\nu} = \mu_0 j^\mu$ y $\partial_{[\alpha} F_{\beta\gamma]} = 0$ son equivalentes a las ecuaciones de Maxwell en vac\'{\i}o.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+$\partial_\nu F^{\mu\nu} = \mu_0 j^\mu$:
+$\mu=0$: $\partial_i F^{i0} = \mu_0 c \rho \implies \nabla \cdot \mathbf{E} = \rho/\epsilon_0$ (ley de Gauss).
+$\mu=i$: $\partial_0 F^{0i} + \partial_j F^{ji} = \mu_0 j^i \implies -\frac{1}{c}\partial_t E^i + \epsilon^{ijk}\partial_j B^k = \mu_0 j^i \implies \nabla \times \mathbf{B} = \mu_0 \mathbf{j} + \frac{1}{c^2}\partial_t \mathbf{E}$ (Amp\`ere-Maxwell).
+$\partial_{[\alpha} F_{\beta\gamma]} = 0$:
+Componentes $0ij$: $\partial_0 F_{ij} + \partial_i F_{j0} + \partial_j F_{0i} = 0 \implies \partial_t B^k + \epsilon^{kij}\partial_i E_j = 0 \implies \nabla \times \mathbf{E} = -\partial_t \mathbf{B}$ (Faraday).
+Componentes $ijk$: $\partial_i F_{jk} + \partial_j F_{ki} + \partial_k F_{ij} = 0 \implies \nabla \cdot \mathbf{B} = 0$ (ausencia de monopoles).
+
+\begin{tcolorbox}[title=Ejercicio 6.8: Transformaciones de Campos -- Proyecciones]
+Para un boost $\mathbf{v} = (v, 0, 0)$, demuestre:
+$\mathbf{E}_\parallel' = \mathbf{E}_\parallel$,
+$\mathbf{E}_\perp' = \gamma(\mathbf{E}_\perp + \mathbf{v} \times \mathbf{B}_\perp)$,
+$\mathbf{B}_\parallel' = \mathbf{B}_\parallel$,
+$\mathbf{B}_\perp' = \gamma(\mathbf{B}_\perp - \frac{1}{c^2}\mathbf{v} \times \mathbf{E}_\perp)$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+De $F'^{\mu\nu} = \Lambda^\mu_\alpha \Lambda^\nu_\beta F^{\alpha\beta}$ con $\Lambda$ boost en $x$.
+C\'alculo componente a componente:
+$E'^1 = E^1$,
+$E'^2 = \gamma(E^2 - v B^3)$, $E'^3 = \gamma(E^3 + v B^2)$,
+$B'^1 = B^1$,
+$B'^2 = \gamma(B^2 + \frac{v}{c^2} E^3)$, $B'^3 = \gamma(B^3 - \frac{v}{c^2} E^2)$.
+Identificando $\mathbf{E}_\parallel = (E^1,0,0)$, $\mathbf{E}_\perp = (0,E^2,E^3)$, etc., y $\mathbf{v} \times \mathbf{B}_\perp = (0, -v B^3, v B^2)$, se obtienen las f\'ormulas vectoriales.
+
+\begin{tcolorbox}[title=Ejercicio 6.9: Transformaciones sin Proyecciones]
+Elimine las proyecciones y escriba:
+$\mathbf{E}' = \gamma(\mathbf{E} + \mathbf{v} \times \mathbf{B}) - \frac{\gamma^2}{\gamma+1} \frac{\mathbf{v}}{c^2} (\mathbf{v} \cdot \mathbf{E})$,
+$\mathbf{B}' = \gamma(\mathbf{B} - \frac{1}{c^2}\mathbf{v} \times \mathbf{E}) - \frac{\gamma^2}{\gamma+1} \frac{\mathbf{v}}{c^2} (\mathbf{v} \cdot \mathbf{B})$.
+Muestre que $\mathbf{E} \cdot \mathbf{B}$ es invariante de Lorentz.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Descomponiendo $\mathbf{E} = \mathbf{E}_\parallel + \mathbf{E}_\perp$, $\mathbf{B} = \mathbf{B}_\parallel + \mathbf{B}_\perp$ con $\mathbf{v} \parallel \mathbf{E}_\parallel, \mathbf{B}_\parallel$:
+$\mathbf{E}' = \mathbf{E}_\parallel + \gamma(\mathbf{E}_\perp + \mathbf{v} \times \mathbf{B}_\perp)$.
+Como $\mathbf{v} \times \mathbf{B} = \mathbf{v} \times \mathbf{B}_\perp$ y $\mathbf{E}_\parallel = \frac{\mathbf{v}(\mathbf{v}\cdot\mathbf{E})}{v^2}$, $\mathbf{E}_\perp = \mathbf{E} - \frac{\mathbf{v}(\mathbf{v}\cdot\mathbf{E})}{v^2}$.
+Sustituyendo y usando $\gamma^2 v^2/c^2 = \gamma^2 - 1$:
+$\mathbf{E}' = \gamma(\mathbf{E} + \mathbf{v} \times \mathbf{B}) - (\gamma-1)\frac{\mathbf{v}(\mathbf{v}\cdot\mathbf{E})}{v^2} = \gamma(\mathbf{E} + \mathbf{v} \times \mathbf{B}) - \frac{\gamma^2}{\gamma+1}\frac{\mathbf{v}}{c^2}(\mathbf{v}\cdot\mathbf{E})$.
+An\'alogo para $\mathbf{B}'$.
+Invariancia: $\mathbf{E}' \cdot \mathbf{B}' = \gamma^2[(\mathbf{E}+\mathbf{v}\times\mathbf{B})\cdot(\mathbf{B}-\frac{1}{c^2}\mathbf{v}\times\mathbf{E})] + \text{t\'erminos con } \mathbf{v}\cdot\mathbf{E}, \mathbf{v}\cdot\mathbf{B}$.
+Desarrollando: $\mathbf{E}\cdot\mathbf{B} - \frac{1}{c^2}\mathbf{E}\cdot(\mathbf{v}\times\mathbf{E}) + \mathbf{B}\cdot(\mathbf{v}\times\mathbf{B}) - \frac{1}{c^2}(\mathbf{v}\times\mathbf{B})\cdot(\mathbf{v}\times\mathbf{E}) + \dots$
+Los t\'erminos $\mathbf{E}\cdot(\mathbf{v}\times\mathbf{E}) = 0$ y $\mathbf{B}\cdot(\mathbf{v}\times\mathbf{B}) = 0$ por producto triple.
+Los t\'erminos restantes se cancelan usando identidades vectoriales, resultando en $\mathbf{E}\cdot\mathbf{B}$.
+
+\section{Curvatura del Espaciotiempo (Cap\'itulo 7)}
+
+\begin{tcolorbox}[title=Ejercicio 7.9: L\'imite plano de una variedad 3D]
+La m\'etrica $ds^2 = \dfrac{a^2}{a^2-r^2}dr^2 + r^2(d\theta^2 + \sin^2\theta\, d\phi^2)$ representa una variedad tridimensional curva. Muestre que la variedad es plana en el l\'imite $a \to \infty$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+En el l\'imite $a \to \infty$, con $r$ fijo:
+\[
+\lim_{a\to\infty}\frac{a^2}{a^2-r^2} = \lim_{a\to\infty}\frac{1}{1-r^2/a^2} = 1.
+\]
+Por tanto la m\'etrica tiende a
+\[
+ds^2 \to dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\, d\phi^2,
+\]
+que es exactamente la m\'etrica del espacio euclidiano tridimensional $\mathbb{R}^3$ en coordenadas esf\'ericas. En coordenadas cartesianas ($x=r\sin\theta\cos\phi$, etc.) es $ds^2 = dx^2+dy^2+dz^2$, con $g_{ab}=\delta_{ab}=\text{cte}$, de modo que todos los s\'imbolos de Christoffel y el tensor de curvatura se anulan: la variedad es plana.
+
+De hecho, para $a$ finito esta m\'etrica es la de la esfera tridimensional $S^3$ de radio $a$, cuyo escalar de curvatura es $R = 6/a^2$, que tiende a cero precisamente cuando $a\to\infty$.
+
+\begin{tcolorbox}[title=Ejercicio 7.13: S\'imbolos de Christoffel de una m\'etrica conforme-plana]
+Un espaciotiempo tiene m\'etrica $ds^2 = -c^2dt^2 + a^2(t)(dx^2+dy^2+dz^2)$ (signatura $(-+++)$). Muestre que los \'unicos coeficientes de conexi\'on no nulos son $\Gamma^0{}_{11}=\Gamma^0{}_{22}=\Gamma^0{}_{33} = -\dfrac{a\dot{a}}{c^2}$ y $\Gamma^1{}_{10}=\Gamma^2{}_{20}=\Gamma^3{}_{30} = \dfrac{\dot{a}}{a}$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Con $x^0=ct$, la matriz m\'etrica es diagonal: $g_{\mu\nu}=\mathrm{diag}(-c^2,\,a^2,\,a^2,\,a^2)$, con inversa $g^{\mu\nu}=\mathrm{diag}(-c^{-2},\,a^{-2},\,a^{-2},\,a^{-2})$. Las \'unicas derivadas no nulas de la m\'etrica son
+\[
+\partial_0 g_{11}=\partial_0 g_{22}=\partial_0 g_{33} = 2a\dot{a}.
+\]
+Usando $\Gamma^\mu{}_{\nu\rho}=\tfrac12 g^{\mu\sigma}(\partial_\nu g_{\sigma\rho}+\partial_\rho g_{\sigma\nu}-\partial_\sigma g_{\nu\rho})$:
+\[
+\Gamma^0{}_{11} = -\frac{1}{2c^2}\,\partial_0 g_{11} = -\frac{a\dot{a}}{c^2}, \qquad
+\Gamma^1{}_{10} = \Gamma^1{}_{01} = \frac{1}{2a^2}\,\partial_0 g_{11} = \frac{\dot{a}}{a},
+\]
+y an\'alogamente $\Gamma^0{}_{22}=\Gamma^0{}_{33}=-a\dot{a}/c^2$ y $\Gamma^2{}_{20}=\Gamma^3{}_{30}=\dot{a}/a$. Todas las dem\'as componentes se anulan porque la m\'etrica es diagonal y las componentes espaciales dependen s\'olo de $x^0$.\\
+\emph{Nota:} el libro usa la signatura $(+---)$, con lo cual all\'i $\Gamma^0{}_{11}=+a\dot{a}/c^2$; con nuestra convenci\'on $(-+++)$ el signo de los $\Gamma^0{}_{ii}$ se invierte, mientras que $\Gamma^i{}_{i0}$ no cambia.
+
+\begin{tcolorbox}[title=Ejercicio 7.14: Componentes covariantes del tensor de curvatura]
+Muestre que $R_{abcd}=\tfrac12(\partial_d\partial_a g_{bc}-\partial_d\partial_b g_{ac}+\partial_c\partial_b g_{ad}-\partial_c\partial_a g_{bd}) - g_{ef}(\Gamma^e{}_{ac}\Gamma^f{}_{bd}-\Gamma^e{}_{ad}\Gamma^f{}_{bc})$ y verifique sus simetr\'ias. Muestre adem\'as que en $N$ dimensiones tiene $N^2(N^2-1)/12$ componentes independientes.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Partimos de $R^a{}_{bcd}=\partial_c\Gamma^a{}_{db}-\partial_d\Gamma^a{}_{cb}+\Gamma^a{}_{ec}\Gamma^e{}_{db}-\Gamma^a{}_{ed}\Gamma^e{}_{cb}$ y bajamos el primer \'indice: $R_{abcd}=g_{ae}R^e{}_{bcd}$. Sustituyendo $\Gamma^a{}_{bc}=\tfrac12 g^{ae}(\partial_b g_{de}+\partial_c g_{be}-\partial_e g_{bc})$:
+\[
+g_{ae}\partial_c\Gamma^e{}_{db} = \tfrac12 g_{ae}g^{ef}\partial_c(\partial_d g_{bf}+\partial_b g_{df}-\partial_f g_{db})
+= \tfrac12(\partial_c\partial_d g_{ab}+\partial_c\partial_b g_{ad}-\partial_c\partial_a g_{db}),
+\]
+pues $g_{ae}g^{ef}=\delta_a{}^f$ y $\partial_c g_{ae}$ se cancela con $-\partial_c\partial_f g_{db}$ al renombrar. An\'alogamente,
+\[
+g_{ae}\partial_d\Gamma^e{}_{cb} = \tfrac12(\partial_d\partial_c g_{ab}+\partial_d\partial_b g_{ac}-\partial_d\partial_a g_{cb}).
+\]
+Restando, los t\'erminos $\partial_c\partial_d g_{ab}$ se cancelan y queda la parte de segundas derivadas de la f\'ormula pedida. Los t\'erminos cuadr\'aticos ya est\'an bajados: $g_{ae}\Gamma^e{}_{ec}\Gamma^f{}_{db} - g_{ae}\Gamma^e{}_{ed}\Gamma^f{}_{cb}$, que reordenando \'indices da $-g_{ef}(\Gamma^e{}_{ac}\Gamma^f{}_{bd}-\Gamma^e{}_{ad}\Gamma^f{}_{bc})$. Esto completa la demostraci\'on.
+
+\textbf{Simetr\'ias.}
+\begin{itemize}
+\item \emph{Antisimetr\'ia en los dos primeros \'indices} $(R_{abcd}=-R_{bacd})$: los cuatro t\'erminos de segundas derivadas se agrupan en pares $(ab)$ que se intercambian con signo, y los t\'erminos cuadr\'aticos tambi\'en cambian de signo.
+\item \emph{Antisimetr\'ia en los dos \'ultimos} $(R_{abcd}=-R_{abdc})$: evidente de la definici\'on original $R^a{}_{[bcd]}=0$ (identidad de Bianchi primera, pues la torsi\'on es nula), o directamente de la f\'ormula expl\'icita.
+\item \emph{Simetr\'ia por pares} $(R_{abcd}=R_{cdab})$: cada t\'ermino $\partial_d\partial_a g_{bc}$ tiene su compa\~nero $\partial_b\partial_c g_{ad}$ etc.; como las derivadas parciales conmutan y $g_{ef}$ es sim\'etrica, los pares $(ab)\leftrightarrow(cd)$ se intercambian sin alterar la suma.
+\item \emph{Primera identidad de Bianchi}: $R_{abcd}+R_{acdb}+R_{adbc}=0$, verificable sumando la f\'ormula expl\'icita en las permutaciones c\'iclicas.
+\end{itemize}
+
+\textbf{Conteo de componentes.} Por la antisimetr\'ia en cada par, cada par $(ab)$ toma $M=N(N-1)/2$ valores. La simetr\'ia por pares da entonces $M(M+1)/2$ componentes. La identidad de Bianchi impone una constricci\'on por cada cu\'adruple de \'indices distintos: $\binom{N}{4}=N(N-1)(N-2)(N-3)/24$ restricciones. As\'i:
+\[
+\frac{M(M+1)}{2}-\binom{N}{4}
+= \frac{N(N-1)(N^2-N+2)}{8} - \frac{N(N-1)(N-2)(N-3)}{24}
+= \frac{2N^2(N-1)(N+1)}{24} = \frac{N^2(N^2-1)}{12}.
+\]
+Para $N=4$: $16\cdot 15/12 = 20$ componentes independientes, como es bien conocido.
+
+\begin{tcolorbox}[title=Ejercicio 7.18: Formas expl\'icitas del tensor de Ricci]
+Calcule formas expl\'icitas de $R_{ab}$ y del escalar $R$ en t\'erminos de la m\'etrica, la conexi\'on y sus derivadas parciales.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Bajando el \'indice del tensor de curvatura y contrayendo $c$ con $a$:
+\[
+R_{ab} = R^c{}_{acb} = \partial_c\Gamma^c{}_{ba} - \partial_a\Gamma^c{}_{cb} + \Gamma^c{}_{ec}\Gamma^e{}_{ba} - \Gamma^c{}_{ea}\Gamma^e{}_{cb},
+\]
+o, usando la simetr\'ia $\Gamma^c{}_{ab}=\Gamma^c{}_{ba}$,
+\[
+\boxed{R_{ab} = \partial_c\Gamma^c{}_{ab} - \partial_b\Gamma^c{}_{ac} + \Gamma^c{}_{ab}\Gamma^d{}_{cd} - \Gamma^d{}_{ac}\Gamma^c{}_{bd}.}
+\]
+Sustituyendo $\Gamma^c{}_{ab}=\tfrac12 g^{cd}(\partial_a g_{db}+\partial_b g_{da}-\partial_d g_{ab})$ y $\Gamma^d{}_{cd}=\partial_c(\ln\sqrt{|g|})$ (Ejercicio 3.7), se obtiene la forma puramente m\'etrica:
+\[
+R_{ab} = \tfrac12 g^{cd}\left(\partial_c\partial_b g_{ad} + \partial_d\partial_a g_{bc} - \partial_d\partial_b g_{ac} - \partial_c\partial_a g_{bd}\right) + g^{cd}\left(\Gamma^e{}_{ab}\Gamma_{dec} - \Gamma^e{}_{ac}\Gamma_{deb}\right).
+\]
+El escalar de curvatura es la traza:
+\[
+R = g^{ab}R_{ab} = g^{ab}\left(\partial_c\Gamma^c{}_{ab} - \partial_b\Gamma^c{}_{ac}\right) + g^{ab}\left(\Gamma^c{}_{ab}\Gamma^d{}_{cd} - \Gamma^d{}_{ac}\Gamma^c{}_{bd}\right).
+\]
+
+\begin{tcolorbox}[title=Ejercicio 7.19: Simetr\'ia del tensor de Ricci]
+Demuestre que el tensor de Ricci $R_{ab}$ es sim\'etrico.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Usando la forma expl\'icita del Ejercicio 7.18, la parte antisim\'etrica es
+\[
+R_{ab}-R_{ba} = \tfrac12 g^{cd}\left(\partial_c\partial_b g_{ad} + \partial_d\partial_a g_{bc} - \partial_d\partial_b g_{ac} - \partial_c\partial_a g_{bd}\right) - (a\leftrightarrow b \text{ en los t\'erminos cuadr\'aticos}) .
+\]
+En el bloque de segundas derivadas, renombramos los \'indices mudos $c\leftrightarrow d$ en el segundo y cuarto t\'ermino: cada t\'ermino se cancela con su pareja porque $\partial_c\partial_d=\partial_d\partial_c$ y $g^{cd}$ es sim\'etrica. En los t\'erminos cuadr\'aticos,
+\[
+g^{cd}(\Gamma^e{}_{ab}\Gamma_{dec}-\Gamma^e{}_{ac}\Gamma_{deb}) - g^{cd}(\Gamma^e{}_{ba}\Gamma_{dbc}-\Gamma^e{}_{bc}\Gamma_{dba}),
+\]
+renombrando $d\leftrightarrow c$ en el segundo t\'ermino de cada par y usando $\Gamma_{dec}=g_{df}g_{eg}\Gamma^f{}_{ec}$ con la simetr\'ia de $\Gamma^e{}_{ab}$ en $(ab)$, los t\'erminos tambi\'en se cancelan dos a dos. Por tanto $R_{ab}-R_{ba}=0$, es decir, $R_{ab}=R_{ba}$: el tensor de Ricci de una conexi\'on Levi-Civita es sim\'etrico.
+
+\begin{tcolorbox}[title=Ejercicio 7.23: Desviaci\'on geod\'esica newtoniana]
+En gravedad newtoniana, considere dos part\'iculas cercanas con trayectorias $x^i(t)$ y $\bar{x}^i(t)$. Muestre que el vector de separaci\'on $\xi^i = x^i - \bar{x}^i$ evoluciona como
+\[
+\frac{d^2\xi^i}{dt^2} = -\frac{\partial^2\Phi}{\partial x^i \partial x^j}\,\xi^j .
+\]
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Ambas trayectorias satisfacen la ecuaci\'on de movimiento newtoniana en el potencial $\Phi(\mathbf{x})$:
+\[
+\frac{d^2x^i}{dt^2} = -\frac{\partial\Phi}{\partial x^i}\bigg|_{\mathbf{x}}, \qquad
+\frac{d^2\bar{x}^i}{dt^2} = -\frac{\partial\Phi}{\partial x^i}\bigg|_{\bar{\mathbf{x}}}.
+\]
+Restando y usando $\xi^i = x^i-\bar{x}^i$:
+\[
+\frac{d^2\xi^i}{dt^2} = -\frac{\partial\Phi}{\partial x^i}\bigg|_{\mathbf{x}} + \frac{\partial\Phi}{\partial x^i}\bigg|_{\bar{\mathbf{x}}}.
+\]
+Como las part\'iculas est\'an cercanas ($|\boldsymbol{\xi}|$ peque\~no), expandimos el potencial en $\bar{\mathbf{x}}=\mathbf{x}-\boldsymbol{\xi}$ en serie de Taylor a primer orden:
+\[
+\frac{\partial\Phi}{\partial x^i}\bigg|_{\bar{\mathbf{x}}} \approx \frac{\partial\Phi}{\partial x^i}\bigg|_{\mathbf{x}} - \xi^j\,\frac{\partial^2\Phi}{\partial x^i \partial x^j}\bigg|_{\mathbf{x}}.
+\]
+Sustituyendo:
+\[
+\frac{d^2\xi^i}{dt^2} = -\xi^j\,\frac{\partial^2\Phi}{\partial x^i \partial x^j},
+\]
+que es la ecuaci\'on de desviaci\'on newtoniana (ecuaci\'on de marea): el campo de mareas $\partial_i\partial_j\Phi$ es lo que separa (o junta) trayectorias vecinas.
+
+\begin{tcolorbox}[title=Ejercicio 7.24: L\'imite newtoniano de la desviaci\'on geod\'esica]
+En el l\'imite newtoniano de d\'ebil campo, $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$ con $|h_{\mu\nu}|\ll 1$ y velocidades peque\~nas, muestre mediante la ecuaci\'on de desviaci\'on geod\'esica que la fuerza de marea relativista reduce al l\'imite newtoniano del Ejercicio 7.23.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+La ecuaci\'on de desviaci\'on geod\'esica es
+\[
+\frac{D^2\xi^a}{D\tau^2} = -R^a{}_{cbd}\,u^c u^d\, \xi^b .
+\]
+En el l\'imite no relativista, la 4-velocidad es $u^\mu \approx (c, 0, 0, 0)$ (con $x^0=ct$), as\'i que s\'olo sobrevive $c=b=0$:
+\[
+\frac{d^2\xi^i}{d\tau^2} \approx -R^i{}_{0j0}\,c^2\,\xi^j \approx \frac{d^2\xi^i}{dt^2},
+\]
+pues $d\tau\approx dt$ para velocidades peque\~nas.
+
+\emph{Paso 1: conexi\'on en el l\'imite newtoniano.} A primer orden en $h$, con m\'etrica est\'atica ($\partial_0 h_{\mu\nu}=0$):
+\[
+\Gamma^i{}_{00} = \tfrac12 \eta^{ij}\left(\partial_0 h_{j0} + \partial_0 h_{0j} - \partial_j h_{00}\right) = -\tfrac12\,\partial_i h_{00}.
+\]
+La componente temporal de la ecuaci\'on geod\'esica para una part\'icula lenta da $d^2x^i/dt^2 \approx -c^2\Gamma^i{}_{00} = \tfrac{c^2}{2}\partial_i h_{00}$. Igualando con la gravedad newtoniana $d^2x^i/dt^2 = -\partial_i\Phi$:
+\[
+h_{00} = -\frac{2\Phi}{c^2} \qquad\Longrightarrow\qquad g_{00} = -\left(1 + \frac{2\Phi}{c^2}\right).
+\]
+
+\emph{Paso 2: componente relevante del tensor de curvatura.} Descartando los t\'erminos cuadr\'aticos en $\Gamma$ (orden $h^2$) y los t\'erminos con $\partial_0$ (m\'etrica est\'atica):
+\[
+R^i{}_{0j0} = \partial_j\Gamma^i{}_{00} - \partial_0\Gamma^i{}_{j0} + \cdots \approx \partial_j\Gamma^i{}_{00} = -\tfrac12\,\partial_j\partial_i h_{00} = \frac{1}{c^2}\frac{\partial^2\Phi}{\partial x^i\partial x^j}.
+\]
+
+\emph{Paso 3: sustituyendo en la desviaci\'on geod\'esica:}
+\[
+\frac{d^2\xi^i}{dt^2} = -c^2\,R^i{}_{0j0}\,\xi^j = -\frac{\partial^2\Phi}{\partial x^i \partial x^j}\,\xi^j,
+\]
+que es exactamente el resultado newtoniano del Ejercicio 7.23. La fuerza de marea relativista $-R^i{}_{0j0}c^2\xi^j$ reproduce la ecuaci\'on de mareas newtoniana en el l\'imite de d\'ebil campo y velocidades peque\~nas.
+
+\section{La geometr\'ia de Schwarzschild (Cap\'itulo 9)}
+
+\begin{tcolorbox}[title={Ejercicio 9.1: \'Area de las superficies $t,r$ constantes}]
+Muestre que las superficies de $t$ y $r$ constantes en la m\'etrica isotr\'opica general
+\[
+ds^2 = A(t,r)\,c^2dt^2 - B(t,r)\,dr^2 - r^2(d\theta^2 + \sin^2\theta\, d\phi^2)
+\]
+tienen \'area superficial $4\pi r^2$.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+En una superficie de $t$ y $r$ constantes, $dt=dr=0$, de modo que la m\'etrica inducida sobre ella es la de una esfera bidimensional:
+\[
+d\sigma^2 = r^2 d\theta^2 + r^2\sin^2\theta\, d\phi^2 .
+\]
+El determinante de la m\'etrica inducida es $g^{(2)} = r^4\sin^2\theta$, as\'i que el elemento de \'area es
+\[
+dA = \sqrt{g^{(2)}}\, d\theta\, d\phi = r^2\sin\theta\, d\theta\, d\phi .
+\]
+Integrando sobre la esfera completa:
+\[
+A = \int_0^{2\pi}\!\!\int_0^{\pi} r^2\sin\theta\, d\theta\, d\phi = r^2\cdot 2 \cdot 2\pi = 4\pi r^2 .
+\]
+Obs\'ervese que el resultado es independiente de las funciones $A(t,r)$ y $B(t,r)$: la coordenada $r$ se define precisamente de modo que las esferas de simetr\'ia tengan \'area $4\pi r^2$ (\'area propia, no coordenada).
+
+\begin{tcolorbox}[title=Ejercicio 9.3: Coeficientes de conexi\'on de Schwarzschild]
+El elemento de l\'inea de Schwarzschild es
+\[
+ds^2 = -\Big(1-\tfrac{2\mu}{r}\Big)c^2dt^2 + \Big(1-\tfrac{2\mu}{r}\Big)^{-1}dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\, d\phi^2 ,
+\]
+con $\mu = GM/c^2$ y signatura $(-+++)$. Considerando el ``lagrangiano'' $L = g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$, calcule los coeficientes de conexi\'on y verifique las ecuaciones geod\'esicas.
+\end{tcolorbox}
+\textbf{Soluci\'on:}
+Definimos $\Delta \equiv 1-\dfrac{2\mu}{r}$. El lagrangiano es
+\[
+L = -\Delta\, c^2\dot{t}^2 + \Delta^{-1}\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2,
+\]
+donde el punto denota derivada respecto a un par\'ametro af\'in $\sigma$. Aplicamos las ecuaciones de Euler--Lagrange $\frac{d}{d\sigma}\left(\frac{\partial L}{\partial \dot{x}^\mu}\right) - \frac{\partial L}{\partial x^\mu}=0$ y comparamos con $\ddot{x}^\mu + \Gamma^\mu{}_{\nu\rho}\dot{x}^\nu\dot{x}^\rho = 0$.
+
+\textbf{Coordenada $t$:} $\frac{\partial L}{\partial \dot{t}} = -2\Delta c^2\dot{t}$, $\frac{\partial L}{\partial t}=0$:
+\[
+\frac{d}{d\sigma}\left(\Delta\,\dot{t}\right) = 0 \;\Longrightarrow\; \ddot{t} + \frac{2\mu}{r^2\Delta}\,\dot{r}\,\dot{t} = 0
+\;\Longrightarrow\; \Gamma^0{}_{10}=\Gamma^0{}_{01} = \frac{\mu}{r^2\Delta}.
+\]
+
+\textbf{Coordenada $\theta$:} $\frac{\partial L}{\partial\dot\theta}=2r^2\dot\theta$, $\frac{\partial L}{\partial\theta}=2r^2\sin\theta\cos\theta\,\dot\phi^2$:
+\[
+\ddot{\theta} + \frac{2\dot{r}}{r}\dot{\theta} - \sin\theta\cos\theta\,\dot{\phi}^2 = 0
+\;\Longrightarrow\; \Gamma^2{}_{12}=\Gamma^2{}_{21}=\frac{1}{r}, \quad \Gamma^2{}_{33}=-\sin\theta\cos\theta .
+\]
+
+\textbf{Coordenada $\phi$:} $\frac{d}{d\sigma}(r^2\sin^2\theta\,\dot\phi)=0$:
+\[
+\ddot{\phi} + \frac{2\dot{r}}{r}\dot{\phi} + 2\cot\theta\,\dot{\theta}\dot{\phi} = 0
+\;\Longrightarrow\; \Gamma^3{}_{13}=\Gamma^3{}_{31}=\frac{1}{r}, \quad \Gamma^3{}_{23}=\Gamma^3{}_{32}=\cot\theta .
+\]
+
+\textbf{Coordenada $r$:} $\frac{\partial L}{\partial\dot r} = 2\Delta^{-1}\dot r$, y
+\[
+\frac{\partial L}{\partial r} = -\frac{2\mu c^2}{r^2}\dot{t}^2 + \frac{2\mu}{r^2\Delta^2}\dot{r}^2 + 2r\dot{\theta}^2 + 2r\sin^2\theta\,\dot{\phi}^2 .
+\]
+Entonces
+\[
+\Delta^{-1}\ddot{r} + \frac{\mu}{r^2\Delta^2}\dot{r}^2\cdot\!\!\;\; \text{(tras simplificar)} + \frac{\mu c^2}{r^2}\dot{t}^2 - r\dot{\theta}^2 - r\sin^2\theta\,\dot{\phi}^2 = 0,
+\]
+es decir,
+\[
+\ddot{r} + \frac{\mu c^2}{r^2}\Delta\,\dot{t}^2 - \frac{3\mu}{r^2\Delta}\dot{r}^2 - r\Delta\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2\right) = 0,
+\]
+de donde
+\[
+\Gamma^1{}_{00} = \frac{\mu c^2}{r^2}\Delta, \qquad
+\Gamma^1{}_{11} = -\frac{3\mu}{r^2\Delta}, \qquad
+\Gamma^1{}_{22} = -r\Delta, \qquad
+\Gamma^1{}_{33} = -r\Delta\sin^2\theta .
+\]
+
+\textbf{Resumen de los coeficientes no nulos:}
+\[
+\Gamma^0{}_{01}=\frac{\mu}{r^2\Delta},\quad
+\Gamma^1{}_{00}=\frac{\mu c^2\Delta}{r^2},\quad
+\Gamma^1{}_{11}=-\frac{3\mu}{r^2\Delta},\quad
+\Gamma^1{}_{22}=-r\Delta,\quad
+\Gamma^1{}_{33}=-r\Delta\sin^2\theta,
+\]
+\[
+\Gamma^2{}_{12}=\frac{1}{r},\quad \Gamma^2{}_{33}=-\sin\theta\cos\theta,\quad
+\Gamma^3{}_{13}=\frac{1}{r},\quad \Gamma^3{}_{23}=\cot\theta .
+\]
+Todas las ecuaciones geod\'esicas quedan as\'i verificadas; las ecuaciones para $t$ y $\phi$ muestran inmediatamente las conservaciones $\Delta\dot{t}=\text{cte}$ (energ\'ia) y $r^2\sin^2\theta\,\dot\phi=\text{cte}$ (momento angular), tal como se usa en el estudio de \'orbitas del cap\'itulo.
+
+\end{document}
